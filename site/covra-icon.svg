@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="fjord" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1c5d6c"/>
+      <stop offset="1" stop-color="#183e49"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fjord)" d="M0 0h1024v1024H0z"/>
+  <path fill="none" stroke="#87b9c3" stroke-width="24" stroke-linejoin="round"
+    d="M512 166C612 216 706 234 774 244V484C774 660 673 774 512 856C351 774 250 660 250 484V244C318 234 412 216 512 166Z"/>
+  <path fill="none" stroke="#f0f5f6" stroke-width="76" stroke-linecap="round"
+    d="M637 379C597 339 549 324 505 324C394 324 334 412 334 512C334 612 394 700 505 700C549 700 597 685 637 645"/>
+  <path fill="none" stroke="#87b9c3" stroke-width="40" stroke-linecap="round"
+    d="M533 518L592 577L704 450"/>
+</svg>
