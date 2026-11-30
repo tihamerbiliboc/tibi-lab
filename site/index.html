@@ -15,6 +15,10 @@ a{color:inherit;text-decoration:none}
 a:hover{text-decoration:underline}
 @keyframes tl-run{to{transform:translateX(-50%)}}
 @keyframes tl-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes tl-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.tl-float{animation:tl-float 6s ease-in-out infinite}
+.tl-logos li{display:flex;flex-direction:column;align-items:center;gap:10px;width:96px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#A5B4CF;text-align:center}
+.tl-logos img{display:block;width:84px;height:84px;border-radius:20px;object-fit:cover;box-shadow:0 24px 40px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.06)}
 .tl-lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .tl-lift:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(4,8,20,.55)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -54,37 +58,14 @@ a:hover{text-decoration:underline}
         </div>
       </div>
 
-      <!-- app previews, static -->
-      <div aria-hidden="true" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; max-width: 440px; color: #FFFFFF">
-        <div style="background: #111A2E; border: 1px solid #26324A; border-radius: 14px; padding: 20px; box-shadow: 0 30px 60px -32px rgba(0,0,0,0.8)">
-          <div style="display: flex; gap: 14px; align-items: center">
-            <img src="home-hive-icon.png" alt="" style="flex: none; width: 52px; height: 52px; border-radius: 12px; object-fit: cover">
-            <div style="min-width: 0">
-              <div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #A5B4CF">Home Hive · Reminder</div>
-              <div style="font-weight: 600; font-size: 16px; line-height: 1.35">Your dishwasher's warranty ends in 14 days</div>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 13px; font-weight: 500">
-            <span style="padding: 4px 12px; border-radius: 6px; background: #F4D65E; color: #2E3A43">Receipt saved</span>
-            <span style="padding: 4px 12px; border-radius: 6px; background: #1A2336; color: #C9D6EE">Kitchen</span>
-            <span style="padding: 4px 12px; border-radius: 6px; background: #1A2336; color: #C9D6EE">Bought 2024</span>
-          </div>
-        </div>
-        <div style="background: #111A2E; border: 1px solid #26324A; border-radius: 14px; padding: 20px; box-shadow: 0 30px 60px -32px rgba(0,0,0,0.8)">
-          <div style="display: flex; gap: 14px; align-items: center">
-            <img src="story-taler-icon.png" alt="" style="flex: none; width: 52px; height: 52px; border-radius: 12px; object-fit: cover">
-            <div style="min-width: 0">
-              <div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #A5B4CF">Story Taler · Chapter 3</div>
-              <div style="font-weight: 600; font-size: 16px; line-height: 1.35">Ved havnen</div>
-            </div>
-          </div>
-          <div style="height: 6px; border-radius: 6px; background: #1A2336; margin-top: 16px; overflow: hidden"><div style="width: 62%; height: 100%; border-radius: 6px; background: #D5CCFF"></div></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 13px; color: #A5B4CF">
-            <span>Reading and listening</span>
-            <span>8 min left</span>
-          </div>
-        </div>
-      </div>
+      <!-- floating app logos: add one <li> per new app; the cluster wraps on its own -->
+      <ul aria-hidden="true" class="tl-logos" style="flex: 1 1 340px; min-width: 0; max-width: 440px; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 20px">
+          <li class="tl-float" style="animation-delay: -0.0s"><img src="home-hive-icon.png" alt="" style=""><span>Home Hive</span></li>
+          <li class="tl-float" style="animation-delay: -1.3s"><img src="story-taler-icon.png" alt="" style=""><span>Story Taler</span></li>
+          <li class="tl-float" style="animation-delay: -2.6s"><img src="anima-breath-icon.svg" alt="" style="padding: 12px; box-sizing: border-box; background: #FAF6F0;"><span>Anima Breath</span></li>
+          <li class="tl-float" style="animation-delay: -3.9s"><img src="octavoo-icon.svg" alt="" style=""><span>Octavoo</span></li>
+          <li class="tl-float" style="animation-delay: -5.2s"><img src="covra-icon.svg" alt="" style=""><span>Covra</span></li>
+      </ul>
     </div>
   </section>
 
