@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Source for the Facebook post images. Open with ?n=1..13; render.sh screenshots each one at 1200x630. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+#c{position:relative;width:1200px;height:630px;box-sizing:border-box;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between;font-family:'IBM Plex Sans',Arial,sans-serif;color:#fff;background-color:var(--bg);background-image:radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 1.4px);background-size:28px 28px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:20px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--accent)}
+.eyebrow i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.mid{display:flex;align-items:center;gap:56px}
+.text{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:22px}
+h1{margin:0;font-family:'Sora',Arial,sans-serif;font-weight:700;font-size:var(--h,62px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+p{margin:0;font-size:27px;line-height:1.4;color:rgba(255,255,255,.82);max-width:29em;text-wrap:pretty}
+.side{flex:none;display:flex;flex-direction:column;align-items:center;gap:18px}
+.icon{display:block;width:220px;height:220px;border-radius:50px;object-fit:cover;box-shadow:0 36px 60px -28px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+.icons{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.icons .icon{width:132px;height:132px;border-radius:30px}
+.pair{display:flex;gap:22px}
+.pair .icon{width:150px;height:150px;border-radius:34px}
+.chips{display:flex;flex-direction:column;gap:14px;width:330px}
+.chip{border-radius:14px;padding:16px 22px;font-size:22px;font-weight:600;line-height:1.3}
+.chip.a{align-self:flex-start;background:var(--chipA);color:var(--chipInk)}
+.chip.b{align-self:flex-end;background:var(--chipB);color:var(--chipInk)}
+.card{width:330px;box-sizing:border-box;border-radius:16px;padding:24px 26px;background:var(--chipA);color:var(--chipInk);display:flex;flex-direction:column;gap:6px}
+.card small{font-family:'IBM Plex Mono',monospace;font-size:16px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.card b{font-family:'Sora',sans-serif;font-size:54px;letter-spacing:-.02em;line-height:1.1}
+.card span{font-size:18px;opacity:.8}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}
+.steps div{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.steps small{font-family:'IBM Plex Mono',monospace;font-size:17px;color:var(--accent)}
+.steps b{font-family:'Sora',sans-serif;font-size:28px}
+.steps span{font-size:18px;color:rgba(255,255,255,.75);line-height:1.3}
+.stats{display:flex;gap:44px;margin-top:6px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-family:'Sora',sans-serif;font-size:50px;color:var(--accent);letter-spacing:-.02em;line-height:1.1}
+.stats span{font-family:'IBM Plex Mono',monospace;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.foot{display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:19px;letter-spacing:.05em;color:rgba(255,255,255,.72)}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Sora',sans-serif;font-weight:700;font-size:23px;letter-spacing:-.01em;color:#fff}
+.tag{padding:7px 14px;border-radius:6px;border:1px solid rgba(255,255,255,.28);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="c"></div>
+<script>
+const S = '../../site/';
+const HH = {bg:'#4A5C6A', accent:'#F4D65E', chipA:'#FAF7F2', chipB:'#F4D65E', chipInk:'#2E3A43', icon:'home-hive-icon.png', name:'Home Hive'};
+const ST = {bg:'#062426', accent:'#D5CCFF', chipA:'#141B2B', chipB:'#D5CCFF', chipInk:'#F4F4FA', icon:'story-taler-icon.png', name:'Story Taler'};
+const OC = {bg:'#1E1442', accent:'#FFC44D', chipA:'#F1ECFF', chipB:'#FFC44D', chipInk:'#1E1442', icon:'octavoo-icon.svg', name:'Octavoo'};
+const CO = {bg:'#183E49', accent:'#87B9C3', chipA:'#F0F5F6', chipB:'#87B9C3', chipInk:'#183E49', icon:'covra-icon.svg', name:'Covra'};
+const TL = {bg:'#0A1020', accent:'#8AB4FF', chipA:'#111A2E', chipB:'#8AB4FF', chipInk:'#FFFFFF', name:'Tibi Lab'};
+const icon = t => `<img class="icon" src="${S}${t.icon}" alt="">`;
+const PLAY = 'On Google Play', DEV = 'In development';
+
+const posts = {
+  1: {t:TL, eyebrow:'App portfolio · Denmark', h:'Personal apps, <em>made with care.</em>', p:'Each one built around a single everyday problem.',
+      side:`<div class="icons">${[HH,ST,OC,CO].map(icon).join('')}</div>`, tag:'tibi-lab.com'},
+  2: {t:ST, eyebrow:'New on Google Play', h:'Learn a language <em>through stories.</em>', p:'Danish, Romanian, Spanish or Japanese. Free to start, no ads, no subscription.',
+      side:icon(ST), tag:PLAY},
+  3: {t:HH, eyebrow:'Home Hive', h:'Is it still <em>under warranty?</em>', p:'Your things, receipts and warranty dates in one place.',
+      side:`<div class="chips"><div class="chip a">Washing machine · receipt saved</div><div class="chip b">Warranty ends in 14 days</div></div>`, tag:PLAY},
+  4: {t:ST, eyebrow:'Danish word of the day', h:'<em>hyggelig</em>', hs:'104px', p:'cosy, pleasant. From a candlelit evening to a good chat with a neighbour.',
+      side:icon(ST), tag:PLAY},
+  5: {t:HH, eyebrow:'Home Hive tip', h:'Photograph the receipt <em>the day you buy.</em>', p:'Paper receipts fade, usually just before you need them.',
+      side:icon(HH), tag:PLAY},
+  6: {t:ST, eyebrow:'How Story Taler works', h:'One story, <em>four steps.</em>', hs:'58px',
+      extra:`<div class="steps"><div><small>01</small><b>Read</b><span>One scene at a time</span></div><div><small>02</small><b>Listen</b><span>Normal or slow speed</span></div><div><small>03</small><b>Tap</b><span>Save the words you don't know</span></div><div><small>04</small><b>Practise</b><span>Exercises and speaking</span></div></div>`, tag:PLAY},
+  7: {t:TL, eyebrow:'A question for language learners', h:'What made it <em>finally click</em> for you?', hs:'70px', p:'Tell me in the comments.', tag:'tibi-lab.com'},
+  8: {t:ST, eyebrow:'Story Taler', h:'Stories written <em>for adults.</em>', p:'Work, society, history, culture and everyday life.',
+      extra:`<div class="stats"><div><b>480+</b><span>stories</span></div><div><b>4</b><span>languages</span></div><div><b>3</b><span>levels</span></div></div>`, side:icon(ST), tag:PLAY},
+  9: {t:OC, eyebrow:'Behind the scenes · Octavoo', h:'Guitar lessons that <em>hear what you play.</em>', hs:'56px', p:'Notes, chords, bends and rhythm.',
+      side:`<div class="chips"><div class="chip a">G chord · B string muted</div><div class="chip b">Bend reached a full step</div></div>`, tag:DEV},
+  10:{t:CO, eyebrow:'Behind the scenes · Covra', h:'How much can you <em>safely spend?</em>', p:'A budgeting app with one job.',
+      side:`<div class="card"><small>Safe to spend now</small><b>4 200 kr</b><span>Minimum and reserve protected</span></div>`, tag:DEV},
+  11:{t:TL, eyebrow:'Privacy', h:'Privacy policies you can <em>actually read.</em>', p:'Short, readable and public, for every app.', tag:'tibi-lab.com/legal.html'},
+  12:{t:TL, eyebrow:'Feedback', h:'Tried one of the apps? <em>Tell me what you think.</em>', hs:'56px', p:'What works, what annoys you, what is missing?',
+      side:`<div class="pair">${icon(HH)}${icon(ST)}</div>`, tag:'tibi-lab.com'},
+  13:{t:ST, eyebrow:'For internationals in Denmark', h:'Learning Danish? <em>Try this and tell me what you think.</em>', hs:'54px', p:'Short stories about everyday life in Denmark. Free to start.',
+      side:icon(ST), tag:PLAY},
+};
+
+const n = new URLSearchParams(location.search).get('n') || 1, d = posts[n], t = d.t, c = document.getElementById('c');
+for (const k of ['bg','accent','chipA','chipB','chipInk']) c.style.setProperty('--'+k, t[k]);
+if (d.hs) c.style.setProperty('--h', d.hs);
+const mark = `<svg viewBox="0 0 32 32" width="34" height="34" style="color:#8AB4FF"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 10H23M16 10V22.5H23" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+c.innerHTML = `
+  <div class="eyebrow"><i></i><span>${d.eyebrow}</span></div>
+  <div class="mid"><div class="text"><h1>${d.h}</h1>${d.p ? `<p>${d.p}</p>` : ''}${d.extra || ''}</div>${d.side ? `<div class="side">${d.side}</div>` : ''}</div>
+  <div class="foot"><div class="brand">${mark}<span>Tibi Lab</span></div><span class="tag">${d.tag}</span></div>`;
+</script>
+</body>
+</html>
