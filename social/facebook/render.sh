@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-names=(intro story-taler-launch home-hive-warranty word-of-the-day receipt-tip how-it-works question for-adults octavoo covra privacy feedback internationals-in-denmark)
+names=(intro story-taler-launch home-hive-warranty word-of-the-day receipt-tip how-it-works question for-adults octavoo covra privacy feedback internationals-in-denmark christmas-gift)
 mkdir -p images
 for i in "${!names[@]}"; do
   n=$((i + 1))

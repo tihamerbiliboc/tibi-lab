@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Source for the Facebook post images. Open with ?n=1..13; render.sh screenshots each one at 1200x630. -->
+<!-- Source for the Facebook post images. Open with ?n=1..14; render.sh screenshots each one at 1200x630. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -79,6 +79,8 @@ const posts = {
       side:`<div class="pair">${icon(HH)}${icon(ST)}</div>`, tag:'tibi-lab.com'},
   13:{t:ST, eyebrow:'For internationals in Denmark', h:'Learning Danish? <em>Try this and tell me what you think.</em>', hs:'54px', p:'Short stories about everyday life in Denmark. Free to start.',
       side:icon(ST), tag:PLAY},
+  14:{t:ST, eyebrow:'Christmas gift', h:'6 stories of your choice, <em>free.</em>', p:'Danish, Romanian, Spanish or Japanese. For the first 100 accounts, until 31 December.',
+      side:`<div class="card"><small>Gift code</small><b>TiBi-Story</b><span>tibi-lab.com/redeem</span></div>`, tag:'tibi-lab.com/redeem'},
 };
 
 const n = new URLSearchParams(location.search).get('n') || 1, d = posts[n], t = d.t, c = document.getElementById('c');

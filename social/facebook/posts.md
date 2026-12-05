@@ -139,3 +139,22 @@ https://play.google.com/store/apps/details?id=com.storytaler.app
 I'd really appreciate it if you tried a story or two and told me what you think. Is it useful for where you are with your Danish? What's missing? Honest feedback helps a lot, good or bad.
 
 It's on Android for now, and the iPhone version is in testing.
+
+### 14. Christmas gift: 6 free stories (pin this one in December)
+
+A small Christmas gift from Tibi Lab: 6 Story Taler stories of your choice, free.
+
+Pick any six, in Danish, Romanian, Spanish or Japanese. Each one comes with pictures, audio at normal and slow speed, a tap-to-translate dictionary and exercises.
+
+How to get it:
+1. Install Story Taler from Google Play and create an account in the app.
+2. Open the link below and sign in with the same account.
+3. Press "Get my 6-story pack", then pick your stories in the app.
+
+https://tibi-lab.com/redeem?code=TiBi-Story
+
+The code is TiBi-Story. One gift per account, for the first 100 accounts, until 31 December 2026.
+
+If you use it, tell me which stories you picked and what you think of them.
+
+Notes for posting (not part of the post): the link opens the page with the code filled in. Inside the Facebook app, Google sign-in does not work; the page then asks people to open it in their browser or to sign in with email. Check how many places are used before boosting the post.
