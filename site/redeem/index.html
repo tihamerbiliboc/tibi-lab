@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redeem a gift code · Story Taler · Tibi Lab</title>
+<meta name="description" content="Redeem a Story Taler gift code and get a free 6-story pack in the app.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EEF2F7;color:#0A1020;font-family:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.55}
+a{color:#2563EB;font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+.page{min-height:100vh;display:flex;flex-direction:column}
+.bar{background:#0A1020;color:#FFFFFF}
+.bar a{color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+.brand{display:flex;gap:12px;align-items:center;min-height:60px;font-family:'Sora',Arial,sans-serif;font-weight:700;font-size:18px}
+main{flex:1 1 auto}
+.stack{display:flex;flex-direction:column;gap:22px;padding-top:36px;padding-bottom:40px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:#1D4ED8}
+h1{margin:0;font-family:'Sora',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1.12;letter-spacing:-.02em}
+h2{margin:0;font-family:'Sora',Arial,sans-serif;font-weight:600;font-size:18px;line-height:1.25}
+p{margin:0}
+.muted{color:#36415A}
+.small{font-size:14px;color:#36415A}
+.card{background:#FFFFFF;border:1px solid #CBD3E1;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:18px}
+.group{display:flex;flex-direction:column;gap:10px}
+.label{font-weight:600;font-size:15px}
+input{width:100%;height:52px;padding:0 14px;border:1.5px solid #8793AB;border-radius:10px;font:inherit;color:#0A1020;background:#FFFFFF}
+input.code{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:18px}
+button,.button{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:8px 14px;border:1.5px solid #8793AB;border-radius:10px;background:#FFFFFF;font:inherit;font-weight:600;color:#0A1020;cursor:pointer;text-align:center}
+button:hover:not(:disabled){border-color:#0A1020}
+button.primary{min-height:52px;border:0;background:#2563EB;color:#FFFFFF;font-size:17px}
+button.primary:hover:not(:disabled){background:#1D4ED8}
+button.primary:disabled{background:#C5CEDD;color:#36415A;cursor:default}
+button.link{width:auto;min-height:44px;border:0;padding:0;background:none;color:#2563EB;display:inline-flex}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #8AB4FF;outline-offset:2px}
+.note{border-radius:14px;border:1.5px solid;padding:18px;display:flex;flex-direction:column;gap:6px}
+.note.good{background:#EAF6EF;border-color:#0F6B3C}
+.note.info{background:#EAF0FE;border-color:#2563EB}
+.note.bad{background:#FCEDEA;border-color:#A8321F}
+.note p{font-size:15px;color:#36415A}
+footer{background:#060B16;color:#A5B4CF;font-size:13px}
+footer .wrap{padding-top:18px;padding-bottom:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" style="display:block;color:#8AB4FF"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="none" stroke="currentColor" stroke-width="2.4"></rect><path d="M9 10 H23 M16 10 V22.5 H23" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span>Tibi Lab</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap stack">
+      <div style="display:flex;gap:14px;align-items:center">
+        <img src="../story-taler-icon.png" alt="" width="56" height="56" style="flex:none;border-radius:14px;object-fit:cover">
+        <div>
+          <div class="mono eyebrow">Story Taler</div>
+          <h1>Redeem a gift code</h1>
+        </div>
+      </div>
+      <p class="muted">Your code adds a free 6-story pack to your Story Taler account. You pick the 6 stories in the app.</p>
+
+      <noscript><div class="note bad"><h2>This page needs JavaScript</h2><p>Switch JavaScript on in your browser and load the page again.</p></div></noscript>
+
+      <div id="in-app" class="note info" hidden>
+        <h2>Open this page in your browser</h2>
+        <p>You are inside the Facebook or Instagram app, where Google sign-in does not work. Open the page in your browser, or sign in with email below.</p>
+        <a id="open-browser" class="button" href="#" style="margin-top:8px">Open in my browser</a>
+        <p id="open-browser-help" class="small">Or tap the three dots at the top and choose "Open in browser".</p>
+      </div>
+
+      <div id="result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+      <div id="form" class="card">
+        <div class="group" style="gap:6px">
+          <label class="label" for="code">Gift code</label>
+          <input id="code" class="code" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40">
+        </div>
+
+        <div id="signed-out" class="group">
+          <div class="label">Sign in with the account you use in the app</div>
+          <button id="google" type="button">Continue with Google</button>
+          <button id="email-toggle" type="button" aria-expanded="false" aria-controls="email-form">Continue with email</button>
+          <form id="email-form" class="group" hidden novalidate>
+            <label class="small" for="email">Email</label>
+            <input id="email" type="email" autocomplete="username" inputmode="email">
+            <label class="small" for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password">
+            <button type="submit">Sign in</button>
+          </form>
+        </div>
+
+        <div id="signed-in" class="group" style="gap:2px" hidden>
+          <div class="label">Signed in as <span id="who"></span></div>
+          <div><button id="sign-out" class="link" type="button">Not you? Sign out</button></div>
+        </div>
+
+        <p id="problem" class="small" role="alert" style="color:#A8321F" hidden></p>
+
+        <button id="redeem" class="primary" type="button" disabled>Get my 6-story pack</button>
+        <p id="hint" class="small">The button turns blue once you are signed in.</p>
+      </div>
+
+      <p class="small">One gift per account. Valid until 31 December 2026, or until 100 accounts have used it.</p>
+      <p class="muted" style="font-size:15px">No account yet? <a href="https://play.google.com/store/apps/details?id=com.storytaler.app">Get Story Taler on Google Play</a>, create an account, then come back here.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap mono">© 2026 Tibi Lab</div>
+  </footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<!-- The Story Taler project's public web settings, served by its Firebase Hosting site. -->
+<script src="https://story-taler.web.app/__/firebase/init.js"></script>
+<script>
+(function () {
+  'use strict';
+  var REDEEM_URL = 'https://us-central1-story-taler.cloudfunctions.net/redeemVoucher';
+  var $ = function (id) { return document.getElementById(id); };
+  var code = $('code'), redeem = $('redeem'), problem = $('problem'), result = $('result'), form = $('form');
+  var busy = false, user = null;
+
+  // The Facebook post links here as /redeem?code=…; only code-shaped text is taken from the link.
+  var fromLink = new URLSearchParams(location.search).get('code') || '';
+  if (/^[A-Za-z0-9-]{3,40}$/.test(fromLink)) code.value = fromLink;
+
+  function say(text) {
+    problem.textContent = text || '';
+    problem.hidden = !text;
+  }
+
+  function show(kind, title, text) {
+    result.className = 'note ' + kind;
+    result.replaceChildren();
+    var heading = document.createElement('h2'); heading.textContent = title;
+    var body = document.createElement('p'); body.textContent = text;
+    result.append(heading, body);
+    result.hidden = false;
+    result.focus();
+  }
+
+  function refresh() {
+    $('signed-out').hidden = !!user;
+    $('signed-in').hidden = !user;
+    $('who').textContent = user ? (user.email || 'your account') : '';
+    redeem.disabled = !user || busy;
+    redeem.textContent = busy ? 'One moment…' : 'Get my 6-story pack';
+    $('hint').hidden = !!user;
+  }
+
+  // Google refuses to sign in inside the Facebook and Instagram apps' built-in browsers.
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);
+  if (inApp) {
+    $('in-app').hidden = false;
+    $('google').hidden = true;
+    if (/Android/i.test(navigator.userAgent)) {
+      $('open-browser').href = 'intent://' + location.host + location.pathname + location.search
+        + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
+    } else {
+      $('open-browser').hidden = true;
+    }
+  }
+
+  if (!window.firebase || !firebase.apps || firebase.apps.length === 0) {
+    form.hidden = true;
+    show('bad', 'This page is not working right now', 'Please try again in a little while.');
+    return;
+  }
+  var auth = firebase.auth();
+
+  auth.onAuthStateChanged(function (current) {
+    // A nameless session is not an account.
+    user = current && !current.isAnonymous ? current : null;
+    refresh();
+  });
+
+  $('google').addEventListener('click', function () {
+    say('');
+    auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (error) {
+      if (error && (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request')) return;
+      if (error && error.code === 'auth/popup-blocked') { say('Your browser blocked the sign-in window. Allow pop-ups for this page and try again.'); return; }
+      say('Google sign-in did not work. Try again, or sign in with email.');
+    });
+  });
+
+  $('email-toggle').addEventListener('click', function () {
+    var open = $('email-form').hidden;
+    $('email-form').hidden = !open;
+    $('email-toggle').setAttribute('aria-expanded', String(open));
+    if (open) $('email').focus();
+  });
+
+  $('email-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    say('');
+    var email = $('email').value.trim(), password = $('password').value;
+    if (!email || !password) { say('Enter your email and your password.'); return; }
+    auth.signInWithEmailAndPassword(email, password).then(function () {
+      $('password').value = '';
+    }).catch(function (error) {
+      var known = error && ['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found', 'auth/invalid-email', 'auth/invalid-login-credentials'].indexOf(error.code) >= 0;
+      if (known) say('That email and password do not match a Story Taler account. If you have no account yet, create one in the app first.');
+      else if (error && error.code === 'auth/too-many-requests') say('Too many tries. Wait a few minutes and try again.');
+      else say('Sign-in did not work. Check your connection and try again.');
+    });
+  });
+
+  $('sign-out').addEventListener('click', function () {
+    say('');
+    result.hidden = true;
+    auth.signOut();
+  });
+
+  redeem.addEventListener('click', function () {
+    if (!user || busy) return;
+    say('');
+    result.hidden = true;
+    var typed = code.value.trim();
+    if (!typed) { say('Enter your gift code.'); code.focus(); return; }
+    busy = true; refresh();
+    user.getIdToken().then(function (token) {
+      return fetch(REDEEM_URL, {
+        method: 'POST',
+        headers: { 'authorization': 'Bearer ' + token, 'content-type': 'application/json' },
+        body: JSON.stringify({ code: typed })
+      });
+    }).then(function (response) {
+      return response.json().then(function (body) { return { http: response.status, status: body && body.status }; });
+    }).then(function (answer) {
+      if (answer.status === 'redeemed') {
+        form.hidden = true;
+        show('good', 'Your 6-story pack is waiting in the app', 'Open Story Taler on your phone and tap Pick your stories. You choose which 6 you want. If the button is not there yet, close the app and open it again.');
+      } else if (answer.status === 'already') {
+        form.hidden = true;
+        show('info', 'You already have this gift', 'The 6-story pack was added to this account earlier. Open Story Taler to pick or read your stories.');
+      } else if (answer.status === 'unknown') {
+        show('bad', 'We do not know this code', 'Check the spelling and try again.');
+      } else if (answer.status === 'ended') {
+        show('bad', 'This gift has ended', 'The code is no longer valid. Nothing was changed on your account.');
+      } else if (answer.http === 401) {
+        show('bad', 'Please sign in again', 'Your sign-in ran out. Sign out, sign in and try once more.');
+      } else {
+        show('bad', 'That did not work', 'Nothing was changed on your account. Try again in a little while.');
+      }
+    }).catch(function () {
+      show('bad', 'That did not work', 'Check your connection and try again. Nothing was changed on your account.');
+    }).then(function () {
+      busy = false; refresh();
+    });
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
