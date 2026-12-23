@@ -52,7 +52,7 @@ const OC = {bg:'#1E1442', accent:'#FFC44D', chipA:'#F1ECFF', chipB:'#FFC44D', ch
 const CO = {bg:'#183E49', accent:'#87B9C3', chipA:'#F0F5F6', chipB:'#87B9C3', chipInk:'#183E49', icon:'covra-icon.svg', name:'Covra'};
 const TL = {bg:'#0A1020', accent:'#8AB4FF', chipA:'#111A2E', chipB:'#8AB4FF', chipInk:'#FFFFFF', name:'Tibi Lab'};
 const icon = t => `<img class="icon" src="${S}${t.icon}" alt="">`;
-const PLAY = 'On Google Play', DEV = 'In development';
+const PLAY = 'On Google Play', DEV = 'In development', IOS = 'On the App Store';
 
 const posts = {
   1: {t:TL, eyebrow:'App portfolio · Denmark', h:'Personal apps, <em>made with care.</em>', p:'Each one built around a single everyday problem.',
@@ -81,6 +81,8 @@ const posts = {
       side:icon(ST), tag:PLAY},
   14:{t:ST, eyebrow:'Christmas gift', h:'6 stories of your choice, <em>free.</em>', p:'Danish, Romanian, Spanish or Japanese. For the first 100 accounts, until 31 December.',
       side:`<div class="card"><small>Gift code</small><b>TiBi-Story</b><span>tibi-lab.com/redeem</span></div>`, tag:'tibi-lab.com/redeem'},
+  15:{t:CO, eyebrow:'New on the App Store · Covra', h:'How much can you spend <em>until payday?</em>', hs:'60px', p:'Every bill, card payment and pay-later instalment already counted.',
+      side:`<div class="card"><small>Until payday</small><b>3 150 kr</b><span>Bills and cards counted</span></div>`, tag:IOS},
 };
 
 const n = new URLSearchParams(location.search).get('n') || 1, d = posts[n], t = d.t, c = document.getElementById('c');
